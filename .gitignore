@@ -1,0 +1,13 @@
+cppcheck/html-report/
+/build
+/inc
+/lib
+
+# zephyr
+boards
+
+# macOS
+.DS_Store
+
+# git hooks
+.pre-commit-config.yaml

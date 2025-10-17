@@ -1,0 +1,52 @@
+# Copyright 2025 MicroEJ Corp. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be found with this software.
+
+config MICROEJ_FS
+	bool "Build File System Abstraction Layer"
+	default y
+
+if MICROEJ_FS
+
+choice
+	prompt "Filesystem backend"
+	default MICROEJ_FS_BACKEND_FATFS
+	help
+		Select FS backend library.
+
+config MICROEJ_FS_BACKEND_FATFS
+	bool "fatfs"
+
+config MICROEJ_FS_BACKEND_LITTLEFS
+	bool "littlefs"
+endchoice
+
+config MICROEJ_FS_MNT_POINT
+	string "Filesystem mount point"
+	default "/NAND:"
+	help
+	  Filesystem mount point, examples:
+		LITTLEFS: "/lfs"
+		FLASH:    "/NAND:"
+		SDMMC:    "/SD:"
+		RAM:      "/RAM:"
+
+config FILE_SYSTEM_MKFS
+	default y
+
+if MICROEJ_FS_BACKEND_FATFS
+config FAT_FILESYSTEM_ELM
+	default y
+config FS_FATFS_LFN
+	default y
+endif
+
+if MICROEJ_FS_BACKEND_LITTLEFS
+config FILE_SYSTEM_LITTLEFS
+	default y
+config FLASH
+	default y
+config FLASH_MAP
+	default y
+endif
+
+endif # MICROEJ_FS
